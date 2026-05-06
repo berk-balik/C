@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct house
+{
+    int houseNumber;
+    struct house *previous; 
+    struct house *next;
+};
+
+int main()
+{
+    struct house house1, house2, house3, house4;
+    house1.houseNumber = 1;
+    house2.houseNumber = 5;
+    house3.houseNumber = 3; 
+    house4.houseNumber = 2;
+    house1.next = &house2;
+    house2.next = &house3;
+    house3.next = &house4;
+    house4.next = NULL;
+    house1.previous = NULL;
+    house2.previous = &house1;
+    house3.previous = &house2;
+    house4.previous = &house3;
+    struct house *firstHouse = &house1;
+    struct house *lastHouse = &house4;
+    struct house *current;
+    puts("Ascending order:");
+
+    for (current = firstHouse; current != NULL; current = current->next)
+    {
+        printf("%d\n", current->houseNumber);
+    }
+    puts("Descending order:");
+    for (current = lastHouse; current != NULL; current = current->previous)
+    {
+        printf("%d\n", current->houseNumber);
+    }
+    return 0;
+
+}
